@@ -129,9 +129,13 @@ disponible.
 Le projet est versionné avec **Git** pour le code et **DVC** pour les
 données et modèles. Le dataset brut est suivi via `data/raw/tweets_suspect.csv.dvc`
 et poussé vers un stockage distant. Le pipeline complet est défini dans
-`dvc.yaml` en 5 étapes (`eda`, `preprocess`, `features`, `train`, `tune`),
-chacune avec ses dépendances, paramètres (`params.yaml`) et sorties
-explicites. La commande `dvc repro` a été exécutée avec succès de bout en
+`dvc.yaml` en 6 étapes (`eda`, `preprocess`, `features`, `train`, `evaluate`,
+`tune`), chacune avec ses dépendances, paramètres (`params.yaml`) et sorties
+explicites. L'entraînement (`train.py`) et l'évaluation (`evaluate.py`) sont
+volontairement séparés en deux étapes distinctes : la première entraîne les
+3 modèles et effectue la validation croisée, la seconde recharge les modèles
+sauvegardés et calcule les métriques de test, matrices de confusion et
+courbes ROC. La commande `dvc repro` a été exécutée avec succès de bout en
 bout, garantissant qu'un tiers peut reproduire l'intégralité des résultats
 via :
 

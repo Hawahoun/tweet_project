@@ -84,26 +84,18 @@ stages:
   train:
     cmd: python3 src/train.py
     deps:
-    - path: data/processed/X_test.npz
-      hash: md5
-      md5: 15770016256b2d209d805ad9c0397b84
-      size: 819360
     - path: data/processed/X_train.npz
       hash: md5
       md5: 8b630ec53dfb452faef25cd2559b797e
       size: 3486492
-    - path: data/processed/y_test.csv
-      hash: md5
-      md5: 95ca7e6204778c097bb2334daf1c6ce6
-      size: 23774
     - path: data/processed/y_train.csv
       hash: md5
       md5: 7fce85c51962233645d071c465c145dc
       size: 95070
     - path: src/train.py
       hash: md5
-      md5: 5c9744734baa51f8925ee38a836b8c72
-      size: 4702
+      md5: 9abf4ebf04cb95331245e81e4efccb76
+      size: 3192
     outs:
     - path: models/logistic_regression.joblib
       hash: md5
@@ -117,6 +109,66 @@ stages:
       hash: md5
       md5: 10d8cd7e9ad40ea9c1acba0f9cf4aac3
       size: 7664985
+    - path: reports/training_summary.json
+      hash: md5
+      md5: 749cbea0f4cf67078bd58d9f4ff48823
+      size: 400
+  tune:
+    cmd: python3 src/tune.py
+    deps:
+    - path: data/processed/X_train.npz
+      hash: md5
+      md5: 8b630ec53dfb452faef25cd2559b797e
+      size: 3486492
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 7fce85c51962233645d071c465c145dc
+      size: 95070
+    - path: src/tune.py
+      hash: md5
+      md5: 98996bf8b9d74ef49753012644c9ea8c
+      size: 1153
+    outs:
+    - path: models/logistic_regression_tuned.joblib
+      hash: md5
+      md5: 596c2da3443473b40b353a8211ecd208
+      size: 160875
+    - path: reports/best_hyperparameters.json
+      hash: md5
+      md5: 4f55626caa8575caf7e76e796dd85dce
+      size: 122
+  evaluate:
+    cmd: python3 src/evaluate.py
+    deps:
+    - path: data/processed/X_test.npz
+      hash: md5
+      md5: 15770016256b2d209d805ad9c0397b84
+      size: 819360
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 95ca7e6204778c097bb2334daf1c6ce6
+      size: 23774
+    - path: models/logistic_regression.joblib
+      hash: md5
+      md5: 550eae71ab94b6e31602cbf35e31b49b
+      size: 160863
+    - path: models/naive_bayes.joblib
+      hash: md5
+      md5: 4edfa3f233dafd6dd84e0f2e50403014
+      size: 640791
+    - path: models/random_forest.joblib
+      hash: md5
+      md5: 10d8cd7e9ad40ea9c1acba0f9cf4aac3
+      size: 7664985
+    - path: reports/training_summary.json
+      hash: md5
+      md5: 749cbea0f4cf67078bd58d9f4ff48823
+      size: 400
+    - path: src/evaluate.py
+      hash: md5
+      md5: ec6cdad15e2e00b3b33a8b1cb8066340
+      size: 3411
+    outs:
     - path: reports/figures/confusion_matrix_logistic_regression.png
       hash: md5
       md5: 2fba5074591b9645fee86859e3447ef0
@@ -143,29 +195,5 @@ stages:
       size: 35827
     - path: reports/model_comparison.json
       hash: md5
-      md5: ee2447d0808ac915d3387c923d15977f
-      size: 931
-  tune:
-    cmd: python3 src/tune.py
-    deps:
-    - path: data/processed/X_train.npz
-      hash: md5
-      md5: 8b630ec53dfb452faef25cd2559b797e
-      size: 3486492
-    - path: data/processed/y_train.csv
-      hash: md5
-      md5: 7fce85c51962233645d071c465c145dc
-      size: 95070
-    - path: src/tune.py
-      hash: md5
-      md5: 98996bf8b9d74ef49753012644c9ea8c
-      size: 1153
-    outs:
-    - path: models/logistic_regression_tuned.joblib
-      hash: md5
-      md5: 596c2da3443473b40b353a8211ecd208
-      size: 160875
-    - path: reports/best_hyperparameters.json
-      hash: md5
-      md5: 4f55626caa8575caf7e76e796dd85dce
-      size: 122
+      md5: b1c5744d9d233a448186aa8f0dbfc0df
+      size: 932

@@ -41,13 +41,26 @@ stages:
     deps:
       - src/train.py
       - data/processed/X_train.npz
-      - data/processed/X_test.npz
       - data/processed/y_train.csv
-      - data/processed/y_test.csv
     outs:
       - models/logistic_regression.joblib
       - models/naive_bayes.joblib
       - models/random_forest.joblib
+    metrics:
+      - reports/training_summary.json:
+          cache: false
+
+  evaluate:
+    cmd: python3 src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - data/processed/X_test.npz
+      - data/processed/y_test.csv
+      - models/logistic_regression.joblib
+      - models/naive_bayes.joblib
+      - models/random_forest.joblib
+      - reports/training_summary.json
+    outs:
       - reports/figures/confusion_matrix_logistic_regression.png
       - reports/figures/confusion_matrix_naive_bayes.png
       - reports/figures/confusion_matrix_random_forest.png

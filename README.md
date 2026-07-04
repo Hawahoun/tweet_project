@@ -15,7 +15,8 @@ optimisation, évaluation et déploiement, avec gestion des données via **DVC**
 │   ├── eda.py                          # Partie 1 - analyse exploratoire
 │   ├── preprocess.py                   # Partie 1 - nettoyage du texte
 │   ├── features.py                     # Partie 3 - TF-IDF + split train/test
-│   ├── train.py                        # Partie 4/5 - entraînement 3 modèles
+│   ├── train.py                        # Partie 4 - entraînement des 3 modèles
+│   ├── evaluate.py                     # Partie 5/6 - évaluation (métriques, matrices, ROC)
 │   └── tune.py                         # Partie 6 - GridSearchCV
 ├── app/
 │   ├── streamlit_app.py                # Partie 7 - Option A
@@ -49,9 +50,11 @@ dvc pull
 dvc repro
 ```
 
-Le pipeline est défini dans `dvc.yaml` avec 5 étapes : `eda`, `preprocess`,
-`features`, `train`, `tune`. DVC ne réexécute que les étapes dont les
-dépendances ont changé.
+Le pipeline est défini dans `dvc.yaml` avec 6 étapes : `eda`, `preprocess`,
+`features`, `train`, `evaluate`, `tune`. DVC ne réexécute que les étapes dont
+les dépendances ont changé. `train` entraîne les 3 modèles ; `evaluate` les
+recharge et calcule les métriques/matrices de confusion/courbes ROC sur
+l'ensemble de test, séparément de l'entraînement.
 
 ## Choix méthodologiques
 
