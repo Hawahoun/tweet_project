@@ -149,9 +149,18 @@ Deux interfaces de prédiction ont été développées :
   probabilités associées à chaque classe.
 - Une **API FastAPI** (`app/api.py`) exposant un endpoint `POST /predict`
   acceptant un texte en entrée et renvoyant la classe prédite, le texte
-  nettoyé et les probabilités. La documentation interactive est générée
-  automatiquement (`/docs`). Les deux interfaces ont été testées avec succès
+  nettoyé et les probabilités. Les deux interfaces ont été testées avec succès
   sur des exemples positifs et négatifs.
+
+![Interface Streamlit - saisie d'un tweet](figures/streamlit_screenshot_empty.png)
+
+![Interface Streamlit - résultat de la prédiction avec probabilités](figures/streamlit_screenshot_result.png)
+
+![Test réel de l'API FastAPI via curl (POST /predict)](figures/api_test_terminal.png)
+
+## Captures d'écran du pipeline DVC
+
+![Pipeline DVC (dvc dag) et statut de reproductibilité (dvc status)](figures/dvc_pipeline_terminal.png)
 
 # Discussion
 
