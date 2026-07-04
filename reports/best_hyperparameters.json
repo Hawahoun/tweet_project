@@ -1,0 +1,8 @@
+{
+  "best_params": {
+    "C": 10,
+    "penalty": "l2",
+    "solver": "liblinear"
+  },
+  "best_cv_f1": 0.9852470042180554
+}

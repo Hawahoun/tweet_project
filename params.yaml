@@ -1,0 +1,16 @@
+preprocess:
+  min_length: 1
+
+features:
+  max_features: 20000
+  ngram_max: 2
+  test_size: 0.2
+  random_state: 42
+
+train:
+  logistic_regression:
+    C: 10
+    class_weight: balanced
+  random_forest:
+    n_estimators: 200
+    max_depth: 30

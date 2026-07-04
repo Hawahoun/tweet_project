@@ -1,0 +1,31 @@
+{
+  "n_rows": 60000,
+  "n_cols": 2,
+  "columns": [
+    "message",
+    "label"
+  ],
+  "missing_values": {
+    "message": 0,
+    "label": 0
+  },
+  "duplicated_rows": 293,
+  "class_distribution": {
+    "1": 53855,
+    "0": 6145
+  },
+  "class_distribution_pct": {
+    "1": 89.76,
+    "0": 10.24
+  },
+  "message_length_stats": {
+    "count": 60000.0,
+    "mean": 73.75,
+    "std": 36.15,
+    "min": 6.0,
+    "25%": 44.0,
+    "50%": 69.0,
+    "75%": 103.0,
+    "max": 186.0
+  }
+}

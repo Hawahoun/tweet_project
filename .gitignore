@@ -1,0 +1,7 @@
+data/processed/*.npz
+data/processed/*.csv
+models/*.joblib
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+venv/

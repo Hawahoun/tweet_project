@@ -1,0 +1,171 @@
+schema: '2.0'
+stages:
+  eda:
+    cmd: python3 src/eda.py
+    deps:
+    - path: data/raw/tweets_suspect.csv
+      hash: md5
+      md5: 60e5f26c964cb0a766047fd993102170
+      size: 4695170
+    - path: src/eda.py
+      hash: md5
+      md5: bf96060bf41182be01e2c7c8747eb9d4
+      size: 2372
+    outs:
+    - path: reports/eda_summary.json
+      hash: md5
+      md5: 4923b5012622107bc4bc5f3a4d354678
+      size: 473
+    - path: reports/figures/class_distribution.png
+      hash: md5
+      md5: 1509b470f5811327679d512a46c380b1
+      size: 21136
+    - path: reports/figures/message_length_distribution.png
+      hash: md5
+      md5: 69bc5c76da42ddb21b8e2ad53012da0f
+      size: 48718
+    - path: reports/figures/word_count_boxplot.png
+      hash: md5
+      md5: 30a559c71e93c4446185664a33bb97a4
+      size: 18319
+  preprocess:
+    cmd: python3 src/preprocess.py
+    deps:
+    - path: data/raw/tweets_suspect.csv
+      hash: md5
+      md5: 60e5f26c964cb0a766047fd993102170
+      size: 4695170
+    - path: src/preprocess.py
+      hash: md5
+      md5: ac16d05729dcc356da27fafcb87dc98f
+      size: 1837
+    outs:
+    - path: data/processed/clean_tweets.csv
+      hash: md5
+      md5: 1362e04821f0a95338cafd6de97df284
+      size: 7107818
+  features:
+    cmd: python3 src/features.py
+    deps:
+    - path: data/processed/clean_tweets.csv
+      hash: md5
+      md5: 1362e04821f0a95338cafd6de97df284
+      size: 7107818
+    - path: src/features.py
+      hash: md5
+      md5: beee10d3d6fec3e13edb8d8545145475
+      size: 1751
+    params:
+      params.yaml:
+        features.max_features: 20000
+        features.random_state: 42
+        features.test_size: 0.2
+    outs:
+    - path: data/processed/X_test.npz
+      hash: md5
+      md5: 15770016256b2d209d805ad9c0397b84
+      size: 819360
+    - path: data/processed/X_train.npz
+      hash: md5
+      md5: 8b630ec53dfb452faef25cd2559b797e
+      size: 3486492
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 95ca7e6204778c097bb2334daf1c6ce6
+      size: 23774
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 7fce85c51962233645d071c465c145dc
+      size: 95070
+    - path: models/tfidf_vectorizer.joblib
+      hash: md5
+      md5: b33bba7858fbddfd06443636d4b8508a
+      size: 768315
+  train:
+    cmd: python3 src/train.py
+    deps:
+    - path: data/processed/X_test.npz
+      hash: md5
+      md5: 15770016256b2d209d805ad9c0397b84
+      size: 819360
+    - path: data/processed/X_train.npz
+      hash: md5
+      md5: 8b630ec53dfb452faef25cd2559b797e
+      size: 3486492
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 95ca7e6204778c097bb2334daf1c6ce6
+      size: 23774
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 7fce85c51962233645d071c465c145dc
+      size: 95070
+    - path: src/train.py
+      hash: md5
+      md5: 5c9744734baa51f8925ee38a836b8c72
+      size: 4702
+    outs:
+    - path: models/logistic_regression.joblib
+      hash: md5
+      md5: 550eae71ab94b6e31602cbf35e31b49b
+      size: 160863
+    - path: models/naive_bayes.joblib
+      hash: md5
+      md5: 4edfa3f233dafd6dd84e0f2e50403014
+      size: 640791
+    - path: models/random_forest.joblib
+      hash: md5
+      md5: 10d8cd7e9ad40ea9c1acba0f9cf4aac3
+      size: 7664985
+    - path: reports/figures/confusion_matrix_logistic_regression.png
+      hash: md5
+      md5: 2fba5074591b9645fee86859e3447ef0
+      size: 34713
+    - path: reports/figures/confusion_matrix_naive_bayes.png
+      hash: md5
+      md5: 74959dfd1cccac975e37bdcaf70b72f9
+      size: 36241
+    - path: reports/figures/confusion_matrix_random_forest.png
+      hash: md5
+      md5: 6741ba27f97445d9540a76d7ebc255db
+      size: 33873
+    - path: reports/figures/roc_curve_logistic_regression.png
+      hash: md5
+      md5: a18e532e67c410285f51c2db1164c9a4
+      size: 35766
+    - path: reports/figures/roc_curve_naive_bayes.png
+      hash: md5
+      md5: 815a16d83ed166154631264823786816
+      size: 35854
+    - path: reports/figures/roc_curve_random_forest.png
+      hash: md5
+      md5: 35bb0a30bb87478773211fa4ede9a7aa
+      size: 35827
+    - path: reports/model_comparison.json
+      hash: md5
+      md5: ee2447d0808ac915d3387c923d15977f
+      size: 931
+  tune:
+    cmd: python3 src/tune.py
+    deps:
+    - path: data/processed/X_train.npz
+      hash: md5
+      md5: 8b630ec53dfb452faef25cd2559b797e
+      size: 3486492
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 7fce85c51962233645d071c465c145dc
+      size: 95070
+    - path: src/tune.py
+      hash: md5
+      md5: 98996bf8b9d74ef49753012644c9ea8c
+      size: 1153
+    outs:
+    - path: models/logistic_regression_tuned.joblib
+      hash: md5
+      md5: 596c2da3443473b40b353a8211ecd208
+      size: 160875
+    - path: reports/best_hyperparameters.json
+      hash: md5
+      md5: 4f55626caa8575caf7e76e796dd85dce
+      size: 122

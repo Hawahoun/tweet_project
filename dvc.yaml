@@ -1,0 +1,71 @@
+stages:
+  eda:
+    cmd: python3 src/eda.py
+    deps:
+      - src/eda.py
+      - data/raw/tweets_suspect.csv
+    outs:
+      - reports/figures/class_distribution.png
+      - reports/figures/message_length_distribution.png
+      - reports/figures/word_count_boxplot.png
+    metrics:
+      - reports/eda_summary.json:
+          cache: false
+
+  preprocess:
+    cmd: python3 src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/raw/tweets_suspect.csv
+    outs:
+      - data/processed/clean_tweets.csv
+
+  features:
+    cmd: python3 src/features.py
+    deps:
+      - src/features.py
+      - data/processed/clean_tweets.csv
+    params:
+      - features.max_features
+      - features.test_size
+      - features.random_state
+    outs:
+      - models/tfidf_vectorizer.joblib
+      - data/processed/X_train.npz
+      - data/processed/X_test.npz
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  train:
+    cmd: python3 src/train.py
+    deps:
+      - src/train.py
+      - data/processed/X_train.npz
+      - data/processed/X_test.npz
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+    outs:
+      - models/logistic_regression.joblib
+      - models/naive_bayes.joblib
+      - models/random_forest.joblib
+      - reports/figures/confusion_matrix_logistic_regression.png
+      - reports/figures/confusion_matrix_naive_bayes.png
+      - reports/figures/confusion_matrix_random_forest.png
+      - reports/figures/roc_curve_logistic_regression.png
+      - reports/figures/roc_curve_naive_bayes.png
+      - reports/figures/roc_curve_random_forest.png
+    metrics:
+      - reports/model_comparison.json:
+          cache: false
+
+  tune:
+    cmd: python3 src/tune.py
+    deps:
+      - src/tune.py
+      - data/processed/X_train.npz
+      - data/processed/y_train.csv
+    outs:
+      - models/logistic_regression_tuned.joblib
+    metrics:
+      - reports/best_hyperparameters.json:
+          cache: false
