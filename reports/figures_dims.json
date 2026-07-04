@@ -1,0 +1,54 @@
+{
+  "confusion_matrix_logistic_regression.png": {
+    "width": 540,
+    "height": 480
+  },
+  "roc_curve_logistic_regression.png": {
+    "width": 540,
+    "height": 480
+  },
+  "streamlit_screenshot_empty.png": {
+    "width": 952,
+    "height": 514
+  },
+  "streamlit_screenshot_result.png": {
+    "width": 952,
+    "height": 756
+  },
+  "word_count_boxplot.png": {
+    "width": 720,
+    "height": 480
+  },
+  "api_test_terminal.png": {
+    "width": 1000,
+    "height": 750
+  },
+  "roc_curve_naive_bayes.png": {
+    "width": 540,
+    "height": 480
+  },
+  "message_length_distribution.png": {
+    "width": 720,
+    "height": 480
+  },
+  "confusion_matrix_naive_bayes.png": {
+    "width": 540,
+    "height": 480
+  },
+  "roc_curve_random_forest.png": {
+    "width": 540,
+    "height": 480
+  },
+  "class_distribution.png": {
+    "width": 600,
+    "height": 480
+  },
+  "dvc_pipeline_terminal.png": {
+    "width": 950,
+    "height": 700
+  },
+  "confusion_matrix_random_forest.png": {
+    "width": 540,
+    "height": 480
+  }
+}
